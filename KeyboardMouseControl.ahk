@@ -18,11 +18,10 @@ EnableMouseControl(state) {
     else
     {
         ToolTip("Mouse control disabled")
-    }
+
     
     SetTimer(ToolTip, -1000)
 }
-
 
 >^F1::
 {
@@ -83,6 +82,7 @@ EmulateMouseButton(button := "L") {
     global DRAGGING := false
 }
 
+
 #HotIf (KBMOUSE_ON == 1)
 ;intercept keyboard keys to move mouse cursor
 *PgDn:: return
@@ -91,8 +91,14 @@ EmulateMouseButton(button := "L") {
 *Shift:: return
 *Ctrl:: return
 *Del:: return
-*Escape:: EnableMouseControl(0) ; Disable mouse control when Escape is pressed
 
+; disable when keys are pressed
+~Escape:: EnableMouseControl(0)
+~Backspace::EnableMouseControl(0)
+~Space::EnableMouseControl(0)
+~Tab::EnableMouseControl(0) 
+
+; mouse functionns
 *Insert:: EmulateMouseButton()
 *Insert Up:: EmulateMouseButton()
 *q:: EmulateMouseButton()
